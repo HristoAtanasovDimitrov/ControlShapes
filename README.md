@@ -54,7 +54,8 @@ c.offsetZ = 10
 
 <table>
 <tr>
-<td valign="top">
+<td valign="top" width="210"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"></td>
+<td valign="top" width="600">
 
 | Parameter | MAXScript name | Notes |
 |---|---|---|
@@ -70,7 +71,6 @@ c.offsetZ = 10
 Everything except Type can be animated.
 
 </td>
-<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"></td>
 </tr>
 </table>
 
