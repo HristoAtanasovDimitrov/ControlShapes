@@ -52,7 +52,9 @@ c.offsetZ = 10
 
 ### Parameters
 
-<img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190" align="right">
+<table>
+<tr>
+<td valign="top">
 
 | Parameter | MAXScript name | Notes |
 |---|---|---|
@@ -67,7 +69,10 @@ c.offsetZ = 10
 
 Everything except Type can be animated.
 
-<br clear="right">
+</td>
+<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"></td>
+</tr>
+</table>
 
 The pivot never moves. Offset, rotation and mirror change only the drawn shape, so the pivot can stay on the joint.
 
