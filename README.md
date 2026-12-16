@@ -54,18 +54,18 @@ c.offsetZ = 10
 
 <table>
 <tr>
-<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"><br><sub>Control&nbsp;Shape&nbsp;rollout&nbsp;in&nbsp;the&nbsp;Modify&nbsp;panel</sub></td>
+<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"><br><sub>Control&nbsp;Shape&nbsp;rollout,&nbsp;Modify&nbsp;panel</sub></td>
 <td valign="top">
 
 | Parameter | MAXScript name | Notes |
 |---|---|---|
 | Type | `shapeType` | Stored as the type name.<br>Not animatable |
-| Wire color | node `wirecolor` | The swatch sets the color of the object's node |
-| Size | `size` | Overall size.<br>A size of 20 gives a shape 20 units across |
-| Length, Width, Height | `lengthMult`<br>`widthMult`<br>`heightMult` | Multipliers along Y, X and Z of the shape |
-| Orientation | `orientation` | The axis the shape normal points along:<br>1 = X, 2 = Y, 3 = Z |
-| Offset X, Y, Z | `offsetX`<br>`offsetY`<br>`offsetZ` | Moves the shape away from the pivot |
-| Rotation X, Y, Z | `rotX`<br>`rotY`<br>`rotZ` | Degrees.<br>Rotates the shape around its own center |
+| Wire color | node `wirecolor` | The swatch sets the color<br>of the object's node |
+| Size | `size` | Overall size. A size of 20 gives<br>a shape 20 units across |
+| Length<br>Width<br>Height | `lengthMult`<br>`widthMult`<br>`heightMult` | Multipliers along Y, X and Z<br>of the shape |
+| Orientation | `orientation` | The axis the shape normal<br>points along:<br>1 = X, 2 = Y, 3 = Z |
+| Offset X, Y, Z | `offsetX`<br>`offsetY`<br>`offsetZ` | Moves the shape away<br>from the pivot |
+| Rotation X, Y, Z | `rotX`<br>`rotY`<br>`rotZ` | Degrees. Rotates the shape<br>around its own center |
 | Mirror X, Y, Z | `mirrorX`<br>`mirrorY`<br>`mirrorZ` | Flips the shape about the pivot |
 
 Everything except Type can be animated.
