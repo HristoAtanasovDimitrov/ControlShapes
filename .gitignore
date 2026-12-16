@@ -1,0 +1,5 @@
+# local only
+.claude/
+reference/
+# written by test_ControlShapes.ms
+test_ControlShapes_scene.max
