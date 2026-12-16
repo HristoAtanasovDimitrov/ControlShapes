@@ -36,9 +36,10 @@ global ControlShapes_TestReport = ""
         #("Arrow Double", "Arrow Circle", "Arrow Cylinder", "Arrow Cross", "Arrow Mixed", "Cross Flat", "Drop", "Star"),
         #("Star Smooth", "Peanut", "Gear", "Character", "Eye", "Lips", "Hand", "Foot"),
         #("Shoe", "Four Arrows", "Four Pyramids", "Four Triangles", "IKFK", "Sphere Icosa", "Sphere Geo", "Face"),
-        #("Nose", "None")
+        #("Nose", "None", "Arrow Arc", "Arrow Circle Double", "Arrow Rotate", "Arrow Rotate Double")
     )
-    local expectedOrder = #("Arrow", "Arrow Circle", "Arrow Cross", "Arrow Cylinder", "Arrow Double", "Arrow Mixed",
+    local expectedOrder = #("Arrow", "Arrow Arc", "Arrow Circle", "Arrow Circle Double", "Arrow Cross", "Arrow Cylinder",
+        "Arrow Double", "Arrow Mixed", "Arrow Rotate", "Arrow Rotate Double",
         "AxisTripod", "Box", "Character", "Circle", "Circle Half", "Circle Pointy", "Cone", "Cross", "Cross Asterisk",
         "Cross Diagonal", "Cross Flat", "Cylinder", "Donut", "Drop", "Eye", "Face", "Foot", "Four Arrows",
         "Four Pyramids", "Four Triangles", "Gear", "Hand", "IKFK", "Lips", "None", "Nose", "Peanut", "Rectangle",
@@ -163,7 +164,7 @@ global ControlShapes_TestReport = ""
 
         -- Table checks
         local tableNames = for e in ControlShapes_Data collect e[1]
-        if tableNames.count != 42 do append globalFails ("table has " + tableNames.count as string + " types, expected 42")
+        if tableNames.count != expectedOrder.count do append globalFails ("table has " + tableNames.count as string + " types, expected " + expectedOrder.count as string)
         for i = 1 to expectedOrder.count do
             if tableNames[i] != expectedOrder[i] do
                 append globalFails ("dropdown position " + i as string + " is \"" + tableNames[i] as string + "\", expected \"" + expectedOrder[i] + "\"")
