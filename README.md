@@ -1,6 +1,16 @@
 # Control Shapes
 
+[![Release](https://img.shields.io/github/v/release/HristoAtanasovDimitrov/ControlShapes)](https://github.com/HristoAtanasovDimitrov/ControlShapes/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/HristoAtanasovDimitrov/ControlShapes/total)](https://github.com/HristoAtanasovDimitrov/ControlShapes/releases)
+[![License: MIT](https://img.shields.io/github/license/HristoAtanasovDimitrov/ControlShapes)](LICENSE)
+![3ds Max 2027](https://img.shields.io/badge/3ds%20Max-2027-0696D7)
+![MAXScript](https://img.shields.io/badge/language-MAXScript-1f8a70)
+![Windows](https://img.shields.io/badge/platform-Windows-555555)
+![42 shape types](https://img.shields.io/badge/shape%20types-42-8a4fff)
+
 A scripted shape plugin for 3ds Max 2027 that adds one object, Control Shape, for building rig controls. The object is a real spline shape, so it works with Link, constraints, wire color and Edit Spline. It ships with 42 shape types, and you add more by editing a data file.
+
+![All 42 Control Shape types in a 3ds Max viewport](docs/types.png)
 
 ## Files
 
@@ -11,11 +21,13 @@ A scripted shape plugin for 3ds Max 2027 that adds one object, Control Shape, fo
 | `install.ms` | Copies the two files above to your user startup scripts folder |
 | `test_ControlShapes.ms` | Test script. It resets the scene, so save first |
 | `LICENSE` | MIT license |
+| `docs\` | Screenshots used on this page |
 
 ## Install
 
-1. In 3ds Max, choose Scripting > Run Script and pick `install.ms`.
-2. Click OK on the confirmation box.
+1. Download the zip from the [latest release](https://github.com/HristoAtanasovDimitrov/ControlShapes/releases/latest) and unzip it.
+2. In 3ds Max, choose Scripting > Run Script and pick `install.ms`.
+3. Click OK on the confirmation box.
 
 The plugin loads straight away and again on every start. The files go to the folder that `getDir #userStartupScripts` returns, which is normally `%LOCALAPPDATA%\Autodesk\3dsMax\2027 - 64bit\ENU\scripts\startup`.
 
@@ -40,6 +52,8 @@ c.offsetZ = 10
 
 ### Parameters
 
+<img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190" align="right">
+
 | Parameter | MAXScript name | Notes |
 |---|---|---|
 | Type | `shapeType` | Stored as the type name. Not animatable |
@@ -52,6 +66,8 @@ c.offsetZ = 10
 | Mirror X, Y, Z | `mirrorX`, `mirrorY`, `mirrorZ` | Flips the shape about the pivot |
 
 Everything except Type can be animated.
+
+<br clear="right">
 
 The pivot never moves. Offset, rotation and mirror change only the drawn shape, so the pivot can stay on the joint.
 
