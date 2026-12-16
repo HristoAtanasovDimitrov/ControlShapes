@@ -6,11 +6,11 @@
 ![3ds Max 2027](https://img.shields.io/badge/3ds%20Max-2027-0696D7)
 ![MAXScript](https://img.shields.io/badge/language-MAXScript-1f8a70)
 ![Windows](https://img.shields.io/badge/platform-Windows-555555)
-![46 shape types](https://img.shields.io/badge/shape%20types-46-8a4fff)
+![48 shape types](https://img.shields.io/badge/shape%20types-48-8a4fff)
 
-A scripted shape plugin for 3ds Max 2027 that adds one object, Control Shape, for building rig controls. The object is a real spline shape, so it works with Link, constraints, wire color and Edit Spline. It ships with 46 shape types, and you add more by editing a data file.
+A scripted shape plugin for 3ds Max 2027 that adds one object, Control Shape, for building rig controls. The object is a real spline shape, so it works with Link, constraints, wire color and Edit Spline. It ships with 48 shape types, and you add more by editing a data file.
 
-![All 46 Control Shape types in a 3ds Max viewport](docs/types.png)
+![All 48 Control Shape types in a 3ds Max viewport](docs/types.png)
 
 ## Files
 
@@ -80,7 +80,7 @@ The settings are applied in this order: multipliers and size, rotation, orientat
 
 ### Types
 
-Arrow, Arrow Arc, Arrow Circle, Arrow Circle Double, Arrow Cross, Arrow Cylinder, Arrow Double, Arrow Mixed, Arrow Rotate, Arrow Rotate Double, AxisTripod, Box, Character, Circle, Circle Half, Circle Pointy, Cone, Cross, Cross Asterisk, Cross Diagonal, Cross Flat, Cylinder, Donut, Drop, Eye, Face, Foot, Four Arrows, Four Pyramids, Four Triangles, Gear, Hand, IKFK, Lips, None, Nose, Peanut, Rectangle, Shoe, Sphere, Sphere Geo, Sphere Hemi, Sphere Icosa, Star, Star Smooth, Triangle.
+Arrow, Arrow Arc, Arrow Circle, Arrow Circle Double, Arrow Cross, Arrow Cross Circle, Arrow Cross Square, Arrow Cylinder, Arrow Double, Arrow Mixed, Arrow Rotate, Arrow Rotate Double, AxisTripod, Box, Character, Circle, Circle Half, Circle Pointy, Cone, Cross, Cross Asterisk, Cross Diagonal, Cross Flat, Cylinder, Donut, Drop, Eye, Face, Foot, Four Arrows, Four Pyramids, Four Triangles, Gear, Hand, IKFK, Lips, None, Nose, Peanut, Rectangle, Shoe, Sphere, Sphere Geo, Sphere Hemi, Sphere Icosa, Star, Star Smooth, Triangle.
 
 "None" draws nothing. The object stays valid and you can still select it by name.
 
