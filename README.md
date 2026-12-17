@@ -54,7 +54,7 @@ c.offsetZ = 10
 
 <table>
 <tr>
-<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="190"><br><sub>Control&nbsp;Shape&nbsp;rollout,&nbsp;Modify&nbsp;panel</sub></td>
+<td valign="top"><img src="docs/ui.png" alt="The Control Shape rollout in the Modify panel" width="178"><br><sub>Control&nbsp;Shape&nbsp;rollout,&nbsp;Modify&nbsp;panel</sub></td>
 <td valign="top">
 
 | Parameter | MAXScript name | Notes |
@@ -67,6 +67,7 @@ c.offsetZ = 10
 | Offset X, Y, Z | `offsetX`<br>`offsetY`<br>`offsetZ` | Moves the shape away<br>from the pivot |
 | Rotation X, Y, Z | `rotX`<br>`rotY`<br>`rotZ` | Degrees. Rotates the shape<br>around its own center |
 | Mirror X, Y, Z | `mirrorX`<br>`mirrorY`<br>`mirrorZ` | Flips the shape about the pivot |
+| Symmetry X, Y, Z | `symmetryX`<br>`symmetryY`<br>`symmetryZ` | Keeps the shape and adds<br>its mirror image |
 
 Everything except Type can be animated.
 
@@ -74,9 +75,11 @@ Everything except Type can be animated.
 </tr>
 </table>
 
-The pivot never moves. Offset, rotation and mirror change only the drawn shape, so the pivot can stay on the joint.
+The pivot never moves. Offset, rotation, mirror and symmetry change only the drawn shape, so the pivot can stay on the joint.
 
 The settings are applied in this order: multipliers and size, rotation, orientation, offset, mirror. Mirror comes last, so it also flips the offset. A left and a right control can therefore share the same settings apart from one Mirror checkbox.
+
+Symmetry is applied after all of that. Each ticked axis adds a mirrored copy across the pivot, inside the same object: one axis draws the shape twice, two axes four times, all three eight times. Give the shape an Offset first, otherwise the copies land on top of each other. Use Mirror to flip a shape and Symmetry to get both sides at once.
 
 ### Types
 

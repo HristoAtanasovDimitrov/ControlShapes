@@ -58,6 +58,11 @@ plugin simpleSpline ControlShape
         mirrorX     type:#boolean    default:false ui:cbMirX
         mirrorY     type:#boolean    default:false ui:cbMirY
         mirrorZ     type:#boolean    default:false ui:cbMirZ
+
+        -- Symmetry keeps the shape and adds its mirror image across the pivot.
+        symmetryX   type:#boolean    default:false ui:cbSymX
+        symmetryY   type:#boolean    default:false ui:cbSymY
+        symmetryZ   type:#boolean    default:false ui:cbSymZ
     )
 
     fn typeNames =
@@ -92,7 +97,8 @@ plugin simpleSpline ControlShape
     fn toP3 p = dotNetObject "Autodesk.Max.MaxPlus.Point3" p.x p.y p.z
 
     -- Unit shape -> object space. Order: multipliers and size, rotation,
-    -- orientation axis, offset, then mirror about the pivot.
+    -- orientation axis, offset, then mirror about the pivot. Symmetry copies
+    -- are added afterwards, see symmetryTMs.
     fn shapeTM =
     (
         local tm = scaleMatrix ([widthMult, lengthMult, heightMult] * size)
@@ -104,6 +110,23 @@ plugin simpleSpline ControlShape
         )
         tm = tm * (transMatrix [offsetX, offsetY, offsetZ])
         tm * (scaleMatrix [(if mirrorX then -1 else 1), (if mirrorY then -1 else 1), (if mirrorZ then -1 else 1)])
+    )
+
+    -- One matrix per copy to draw. Without symmetry that is the identity
+    -- alone; every ticked axis doubles the list with a mirrored set.
+    fn symmetryTMs =
+    (
+        local tms = #(matrix3 1)
+        local flips = #()
+        if symmetryX do append flips [-1, 1, 1]
+        if symmetryY do append flips [1, -1, 1]
+        if symmetryZ do append flips [1, 1, -1]
+        for f in flips do
+        (
+            local mirrored = for m in tms collect (m * (scaleMatrix f))
+            join tms mirrored
+        )
+        tms
     )
 
     fn addSpline splineDef tm =
@@ -156,8 +179,12 @@ plugin simpleSpline ControlShape
                 warnOnce ("unknown type \"" + shapeType + "\"; drawing nothing.")
             else
             (
-                local tm = shapeTM()
-                for s in splines do addSpline s tm
+                local baseTM = shapeTM()
+                for symTM in symmetryTMs() do
+                (
+                    local tm = baseTM * symTM
+                    for s in splines do addSpline s tm
+                )
             )
             shapeWrap.UpdateSels()
             shapeWrap.InvalidateGeomCache()
@@ -202,6 +229,12 @@ plugin simpleSpline ControlShape
             checkbox cbMirX "X" across:3
             checkbox cbMirY "Y"
             checkbox cbMirZ "Z"
+        )
+        group "Symmetry"
+        (
+            checkbox cbSymX "X" across:3
+            checkbox cbSymY "Y"
+            checkbox cbSymZ "Z"
         )
 
         fn ownerNodes = (refs.dependentNodes this)

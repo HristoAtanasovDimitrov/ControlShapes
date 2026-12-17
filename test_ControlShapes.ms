@@ -10,6 +10,7 @@
          data table.
       3. Changes every parameter once and checks the first knot lands where
          the documented transform order says it should.
+         Then ticks Symmetry and checks the spline count doubles per axis.
       4. Checks Link, Position Constraint, wire color, animation and Edit Spline.
       5. Saves the scene, resets, reloads, and checks every object again.
       6. Inserts a dummy type at the top of the table to prove objects are
@@ -205,6 +206,29 @@ global ControlShapes_TestReport = ""
                 if wantKnot != undefined do
                     if (distance got2[4] wantKnot) > 0.01 do
                         append fails ("first knot " + got2[4] as string + " != " + wantKnot as string)
+
+                -- Symmetry: each ticked axis doubles the splines; the first copy stays put.
+                n.symmetryX = true
+                local sym1 = measureShape n
+                n.symmetryY = true
+                n.symmetryZ = true
+                local sym3 = measureShape n
+                if sym1[1] != want[1] * 2 or sym1[2] != want[2] * 2 do append fails "symmetry X: counts not doubled"
+                if sym3[1] != want[1] * 8 or sym3[2] != want[2] * 8 do append fails "symmetry XYZ: counts not times 8"
+                if wantKnot != undefined do
+                    if (distance sym3[4] wantKnot) > 0.01 do append fails "symmetry moved the original shape"
+                if want[1] > 0 do
+                (
+                    -- the X copy must be the mirror image: extents symmetric about the pivot
+                    local c = copy n
+                    convertToSplineShape c
+                    local firstCopy = (getKnotPoint c (want[1] + 1) 1) * (inverse n.transform)
+                    delete c
+                    if (distance firstCopy [-wantKnot.x, wantKnot.y, wantKnot.z]) > 0.01 do
+                        append fails "symmetry X: copy is not the mirror image"
+                )
+                n.symmetryY = false
+                n.symmetryZ = false
             )
             catch (append fails ("exception: " + (getCurrentException())))
         )
@@ -271,9 +295,10 @@ global ControlShapes_TestReport = ""
                     if classOf n != ControlShape do append fails "reload: wrong class"
                     if n.shapeType != t do append fails ("reload: type is \"" + n.shapeType + "\"")
                     if not (paramsMatch n) do append fails "reload: parameters changed"
-                    local want = expectedCounts t
+                    if not n.symmetryX or n.symmetryY or n.symmetryZ do append fails "reload: symmetry changed"
+                    local want = expectedCounts t      -- Symmetry X is still on, so two copies
                     local got = measureShape n
-                    if got[1] != want[1] or got[2] != want[2] do append fails "reload: counts differ"
+                    if got[1] != want[1] * 2 or got[2] != want[2] * 2 do append fails "reload: counts differ"
                     local wantKnot = expectedFirstKnot t
                     if wantKnot != undefined do
                         if (distance got[4] wantKnot) > 0.01 do append fails "reload: first knot moved"
@@ -297,7 +322,7 @@ global ControlShapes_TestReport = ""
                         n.offsetX -= 1
                         local want = expectedCounts t
                         local got = measureShape n
-                        if n.shapeType != t or got[1] != want[1] or got[2] != want[2] do
+                        if n.shapeType != t or got[1] != want[1] * 2 or got[2] != want[2] * 2 do
                             append (failsFor t) "changed when a new type was inserted"
                     )
                 )
