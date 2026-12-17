@@ -36,7 +36,7 @@ global ControlShapes_TestReport = ""
         #("Sphere", "Sphere Hemi", "Rectangle", "Box", "Triangle", "Cone", "Cylinder", "Arrow"),
         #("Arrow Double", "Arrow Circle", "Arrow Cylinder", "Arrow Cross", "Arrow Mixed", "Cross Flat", "Drop", "Star"),
         #("Star Smooth", "Peanut", "Gear", "Character", "Eye", "Lips", "Hand", "Foot"),
-        #("Shoe", "Four Arrows", "Four Pyramids", "Four Triangles", "IKFK", "Sphere Icosa", "Sphere Geo", "Face"),
+        #("Shoe", "Four Arrows", "Four Pyramids", "Four Triangles", "IK", "Sphere Icosa", "Sphere Geo", "Face"),
         #("Nose", "None", "Arrow Arc", "Arrow Circle Double", "Arrow Rotate", "Arrow Rotate Double",
             "Arrow Cross Circle", "Arrow Cross Square")
     )
@@ -45,7 +45,7 @@ global ControlShapes_TestReport = ""
         "Arrow Double", "Arrow Mixed", "Arrow Rotate", "Arrow Rotate Double",
         "AxisTripod", "Box", "Character", "Circle", "Circle Half", "Circle Pointy", "Cone", "Cross", "Cross Asterisk",
         "Cross Diagonal", "Cross Flat", "Cylinder", "Donut", "Drop", "Eye", "Face", "Foot", "Four Arrows",
-        "Four Pyramids", "Four Triangles", "Gear", "Hand", "IKFK", "Lips", "None", "Nose", "Peanut", "Rectangle",
+        "Four Pyramids", "Four Triangles", "Gear", "Hand", "IK", "Lips", "None", "Nose", "Peanut", "Rectangle",
         "Shoe", "Sphere", "Sphere Geo", "Sphere Hemi", "Sphere Icosa", "Star", "Star Smooth", "Triangle")
 
     local spacing = 28.0
@@ -342,6 +342,11 @@ global ControlShapes_TestReport = ""
                 local got = measureShape sw
                 if got[1] != want[1] or got[2] != want[2] do append (failsFor t) "type switch: counts differ"
             )
+            -- a renamed type must still build from its old name
+            sw.shapeType = "IKFK"
+            local wantIK = expectedCounts "IK"
+            local gotIK = measureShape sw
+            if gotIK[1] != wantIK[1] or gotIK[2] != wantIK[2] do append globalFails "alias: old name IKFK does not build IK"
             sw.shapeType = "__NoSuchType"
             local got = measureShape sw
             if got[1] != 0 or not (isValidNode sw) do append globalFails "unknown type: object should be empty but valid"

@@ -83,7 +83,7 @@ Symmetry is applied after all of that. Each ticked axis adds a mirrored copy acr
 
 ### Types
 
-Arrow, Arrow Arc, Arrow Circle, Arrow Circle Double, Arrow Cross, Arrow Cross Circle, Arrow Cross Square, Arrow Cylinder, Arrow Double, Arrow Mixed, Arrow Rotate, Arrow Rotate Double, AxisTripod, Box, Character, Circle, Circle Half, Circle Pointy, Cone, Cross, Cross Asterisk, Cross Diagonal, Cross Flat, Cylinder, Donut, Drop, Eye, Face, Foot, Four Arrows, Four Pyramids, Four Triangles, Gear, Hand, IKFK, Lips, None, Nose, Peanut, Rectangle, Shoe, Sphere, Sphere Geo, Sphere Hemi, Sphere Icosa, Star, Star Smooth, Triangle.
+Arrow, Arrow Arc, Arrow Circle, Arrow Circle Double, Arrow Cross, Arrow Cross Circle, Arrow Cross Square, Arrow Cylinder, Arrow Double, Arrow Mixed, Arrow Rotate, Arrow Rotate Double, AxisTripod, Box, Character, Circle, Circle Half, Circle Pointy, Cone, Cross, Cross Asterisk, Cross Diagonal, Cross Flat, Cylinder, Donut, Drop, Eye, Face, Foot, Four Arrows, Four Pyramids, Four Triangles, Gear, Hand, IK, Lips, None, Nose, Peanut, Rectangle, Shoe, Sphere, Sphere Geo, Sphere Hemi, Sphere Icosa, Star, Star Smooth, Triangle.
 
 "None" draws nothing. The object stays valid and you can still select it by name.
 
@@ -125,7 +125,7 @@ After saving the file, run `ControlShapes.ms` again or restart 3ds Max. The new 
 
 ### Keeping old scenes working
 
-Scenes store the type by name, so you can add a type anywhere in the array and reorder the array without breaking saved scenes. Do not rename a type that scenes already use. If a scene refers to a name that is no longer in the table, the object loads, draws nothing, and still shows that name in the Type dropdown. A message in the MAXScript Listener names the missing type.
+Scenes store the type by name, so you can add a type anywhere in the array and reorder the array without breaking saved scenes. If you rename a type that scenes already use, add the old name to `ControlShapes_Aliases` at the bottom of the data file, as `#("<old name>", "<current name>")`, and those scenes keep loading. IKFK was renamed to IK this way. If a scene refers to a name that is neither in the table nor in the alias list, the object loads, draws nothing, and still shows that name in the Type dropdown. A message in the MAXScript Listener names the missing type.
 
 ## Test
 

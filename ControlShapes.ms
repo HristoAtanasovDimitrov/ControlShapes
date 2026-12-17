@@ -15,6 +15,7 @@
 */
 
 global ControlShapes_Data
+global ControlShapes_Aliases
 
 (
     local dataFile = (getFilenamePath (getThisScriptFilename())) + "ControlShapes_Data.ms"
@@ -70,13 +71,24 @@ plugin simpleSpline ControlShape
         if classOf ControlShapes_Data == Array then (for e in ControlShapes_Data collect e[1]) else #()
     )
 
+    -- Maps a renamed type's old name to its current one; other names pass through.
+    fn currentName typeName =
+    (
+        local result = typeName
+        if classOf ControlShapes_Aliases == Array do
+            for a in ControlShapes_Aliases do
+                if (stricmp a[1] typeName) == 0 do result = a[2]
+        result
+    )
+
     -- Returns the spline list for a type name, or undefined when the name is unknown.
     fn findShape typeName =
     (
         local found = undefined
+        local wanted = currentName typeName
         if classOf ControlShapes_Data == Array do
             for e in ControlShapes_Data while found == undefined do
-                if (stricmp e[1] typeName) == 0 do found = e[2]
+                if (stricmp e[1] wanted) == 0 do found = e[2]
         found
     )
 
@@ -243,8 +255,9 @@ plugin simpleSpline ControlShape
         (
             local names = typeNames()
             local idx = 0
+            local wanted = currentName shapeType
             for i = 1 to names.count while idx == 0 do
-                if (stricmp names[i] shapeType) == 0 do idx = i
+                if (stricmp names[i] wanted) == 0 do idx = i
             -- A type that is missing from the data file stays listed, so
             -- opening the panel never rewrites what the scene stored.
             if idx == 0 do
