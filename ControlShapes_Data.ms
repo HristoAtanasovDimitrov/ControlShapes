@@ -748,7 +748,7 @@ global ControlShapes_Data = #(
     )),
     #("Rectangle", #(
         #(true, #(
-            #(#corner, [-0.5,-0.33,0]), #(#corner, [0.5,-0.33,0]), #(#corner, [0.5,0.33,0]), #(#corner, [-0.5,0.33,0])
+            #(#corner, [-0.5,-0.5,0]), #(#corner, [0.5,-0.5,0]), #(#corner, [0.5,0.5,0]), #(#corner, [-0.5,0.5,0])
         ))
     )),
     #("Shoe", #(
